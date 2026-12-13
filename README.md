@@ -82,11 +82,13 @@ All preprocessing statistics were fitted using the fitting set only. Validation 
 
 PCA was implemented through full SVD of the preprocessed fitting data:
 
-\[
-X_{\mathrm{fit}} = U\Sigma V^T
-\]
 
-The principal components were obtained from the rows of \(V^T\). Explained variance, explained-variance ratios, and cumulative explained variance were calculated from the singular values.
+$$
+X_{\mathrm{fit}} = U\Sigma V^T
+$$
+
+
+The principal components were obtained from the rows of $V^T$. Explained variance, explained-variance ratios, and cumulative explained variance were calculated from the singular values.
 
 PCA was fitted on the fitting data only. Validation data was projected using the resulting components.
 
@@ -107,7 +109,7 @@ Horn's parallel analysis used 100 permutations, random seed 42, independent perm
 
 For centered data, the Kaiser result is a covariance-based analogue using an eigenvalue threshold greater than the mean eigenvalue. For standardized data, the conventional eigenvalue-greater-than-one criterion was used.
 
-Minka's MLE returned \(k=783\) in both preprocessing conditions. This is a boundary result and should not be interpreted as evidence that all 783 components are necessary or meaningful.
+Minka's MLE returned $k=783$ in both preprocessing conditions. This is a boundary result and should not be interpreted as evidence that all 783 components are necessary or meaningful.
 
 ### 4.4 Classification Model
 
@@ -299,7 +301,7 @@ For exact reproduction, use the recorded software versions, random seeds, and ex
 - The experiments use Fashion-MNIST and multinomial Logistic Regression. Results may differ with other datasets or classifiers.
 - Accuracy differences are reported descriptively. Statistical significance testing was not performed.
 - Per-sample validation predictions were not retained for paired bootstrap confidence intervals or McNemar's test.
-- Minka's MLE reached the \(k=783\) boundary in both preprocessing conditions.
+- Minka's MLE reached the $k=783$ boundary in both preprocessing conditions.
 - The results do not establish that one dimension-selection method is universally best.
 
 ## 13. Project Status
