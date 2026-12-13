@@ -55,11 +55,11 @@ Original pixel intensities range from 0 to 255.
 
 The scaled feature value is:
 
-$
+$$
 
 x_{ij}^{(\mathrm{scaled})}=\frac{x_{ij}^{(\mathrm{raw})}}{255}
 
-$
+$$
 
 This maps pixel intensities to the interval $[0,1]$.
 
@@ -67,11 +67,11 @@ This maps pixel intensities to the interval $[0,1]$.
 
 For feature $j$, the mean is estimated using fitting observations:
 
-$
+$$
 
 \mu_j=\frac{1}{n}\sum_{i=1}^{n}x_{ij}
 
-$
+$$
 
 The validation set is not used to calculate this mean.
 
@@ -79,12 +79,12 @@ The validation set is not used to calculate this mean.
 
 Each scaled feature is centered by subtracting its fitting-set mean:
 
-$
+$$
 
 x_{ij}^{(\mathrm{centered})}
 =x_{ij}^{(\mathrm{scaled})}-\mu_j
 
-$
+$$
 
 The same fitting-set mean is used to center validation observations.
 
@@ -93,7 +93,7 @@ The same fitting-set mean is used to center validation observations.
 The population standard deviation used by the preprocessing
 implementation is:
 
-$
+$$
 
 \sigma_j=
 \sqrt{
@@ -101,7 +101,7 @@ $
 \sum_{i=1}^{n}(x_{ij}-\mu_j)^2
 }
 
-$
+$$
 
 The exact implementation convention must be checked against the
 preprocessing source code before final paper reporting.
@@ -110,13 +110,13 @@ preprocessing source code before final paper reporting.
 
 A feature is standardised using:
 
-$
+$$
 
 x_{ij}^{(\mathrm{standardized})}
 =
 \frac{x_{ij}^{(\mathrm{scaled})}-\mu_j}{\sigma_j}
 
-$
+$$
 
 For a feature with zero standard deviation, the implementation uses
 a safe divisor of 1.0.
@@ -132,19 +132,19 @@ validation data.
 
 Let the centered fitting data matrix be:
 
-$
+$$
 
 X\in\mathbb{R}^{n\times p}
 
-$
+$$
 
 For this project:
 
-$
+$$
 
 X\in\mathbb{R}^{50000\times784}
 
-$
+$$
 
 The standardized preprocessing arm also produces a transformed
 fitting matrix with this shape.
@@ -153,11 +153,11 @@ fitting matrix with this shape.
 
 The fitting matrix is decomposed as:
 
-$
+$$
 
 X=U\Sigma V^T
 
-$
+$$
 
 Where:
 
@@ -168,59 +168,59 @@ Where:
 
 The implementation uses NumPy SVD with:
 
-$
+$$
 
 \texttt{full\_matrices=False}
 
-$
+$$
 
 For the project data, the resulting shapes are:
 
-$
+$$
 
 U\in\mathbb{R}^{50000\times784}
 
-$
+$$
 
-$
+$$
 
 \Sigma\in\mathbb{R}^{784\times784}
 
-$
+$$
 
-$
+$$
 
 V^T\in\mathbb{R}^{784\times784}
 
-$
+$$
 
 ## 3.3 Covariance Matrix
 
 For mean-centered data, the sample covariance matrix is:
 
-$
+$$
 
 S=\frac{1}{n-1}X^TX
 
-$
+$$
 
 The covariance matrix has dimensions:
 
-$
+$$
 
 S\in\mathbb{R}^{784\times784}
 
-$
+$$
 
 ## 3.4 Eigenvalues and Singular Values
 
 The covariance eigenvalues are related to singular values by:
 
-$
+$$
 
 \lambda_j=\frac{s_j^2}{n-1}
 
-$
+$$
 
 Where:
 
@@ -232,76 +232,76 @@ Where:
 
 The explained variance of component $j$ is:
 
-$
+$$
 
 EV_j=\lambda_j
 
-$
+$$
 
 Equivalently, when calculated from singular values:
 
-$
+$$
 
 EV_j=\frac{s_j^2}{n-1}
 
-$
+$$
 
 ## 3.6 Explained Variance Ratio
 
 The explained variance ratio of component $j$ is:
 
-$
+$$
 
 EVR_j=
 \frac{\lambda_j}
 {\sum_{r=1}^{p}\lambda_r}
 
-$
+$$
 
 ## 3.7 Cumulative Explained Variance
 
 The cumulative explained variance ratio through component $k$ is:
 
-$
+$$
 
 CEVR_k=\sum_{j=1}^{k}EVR_j
 
-$
+$$
 
 ## 3.8 PCA Projection
 
 The first $k$ principal-component directions are represented by:
 
-$
+$$
 
 V_k\in\mathbb{R}^{p\times k}
 
-$
+$$
 
 The transformed fitting observations are:
 
-$
+$$
 
 Z_{\mathrm{fit}}=X_{\mathrm{fit}}V_k
 
-$
+$$
 
 The transformed validation observations are:
 
-$
+$$
 
 Z_{\mathrm{val}}=X_{\mathrm{val}}V_k
 
-$
+$$
 
 In the saved implementation, the component directions are stored as
 rows in $V^T$. Therefore, the equivalent operation is:
 
-$
+$$
 
 Z=X(V_k^T)
 
-$
+$$
 
 where $V_k^T$ is the first $k$ rows of the saved component matrix.
 
@@ -309,11 +309,11 @@ where $V_k^T$ is the first $k$ rows of the saved component matrix.
 
 The rank-$k$ reconstruction of the centered data is:
 
-$
+$$
 
 \hat{X}_k=ZV_k^T
 
-$
+$$
 
 This reconstructs observations using only the first $k$
 principal-component directions.
@@ -333,11 +333,11 @@ source scripts.
 
 The selection rule is based on cumulative explained variance:
 
-$
+$$
 
 k_q=\min\{k:CEVR_k\geq q\}
 
-$
+$$
 
 Where:
 
@@ -478,9 +478,9 @@ All preprocessing statistics and PCA components are fitted using the fitting set
 
 For sample i and feature j:
 
-$
+$$
 x'_{ij}=\frac{x_{ij}}{255}
-$
+$$
 
 Symbols:
 - x_{ij}: original pixel intensity, between 0 and 255.
@@ -495,13 +495,13 @@ Purpose:
 
 ## 2. Feature-wise centering
 
-$
+$$
 \mu_j=\frac{1}{n}\sum_{i=1}^{n}x'_{ij}
-$
+$$
 
-$
+$$
 x^c_{ij}=x'_{ij}-\mu_j
-$
+$$
 
 Symbols:
 - mu_j: mean of fitting-set feature j.
@@ -519,17 +519,17 @@ Purpose:
 
 ## 3. Population standard deviation and standardisation
 
-$
+$$
 \sigma_j=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(x'_{ij}-\mu_j)^2}
-$
+$$
 
-$
+$$
 \mathrm{safe\_sigma}_j=\begin{cases}1,&\sigma_j=0\\\sigma_j,&\sigma_j\ne0\end{cases}
-$
+$$
 
-$
+$$
 x^s_{ij}=\frac{x'_{ij}-\mu_j}{\mathrm{safe\_sigma}_j}
-$
+$$
 
 Symbols:
 - sigma_j: population standard deviation of fitting-set feature j.
@@ -548,9 +548,9 @@ Important convention:
 
 ## 4. Singular Value Decomposition
 
-$
+$$
 X=U\Sigma V^T
-$
+$$
 
 Symbols:
 - X: preprocessed fitting matrix, shape (n, p).
@@ -574,9 +574,9 @@ Saved component convention:
 
 ## 5. PCA explained variance
 
-$
+$$
 \lambda_j=\frac{s_j^2}{n-1}
-$
+$$
 
 Symbols:
 - lambda_j: explained variance (eigenvalue) of principal component j.
@@ -590,9 +590,9 @@ Implementation:
 
 ## 6. Explained-variance ratio
 
-$
+$$
 EVR_j=\frac{\lambda_j}{\sum_{\ell=1}^{p}\lambda_\ell}
-$
+$$
 
 Symbols:
 - EVR_j: proportion of total variance explained by component j.
@@ -604,9 +604,9 @@ Implementation:
 
 ## 7. Cumulative explained variance
 
-$
+$$
 C_k=\sum_{j=1}^{k}EVR_j
-$
+$$
 
 Symbols:
 - C_k: cumulative explained-variance ratio through component k.
@@ -618,9 +618,9 @@ Implementation:
 
 ## 8. PCA projection
 
-$
+$$
 Z_k=XV_k^T
-$
+$$
 
 Symbols:
 - X: centered or standardised data matrix.
@@ -635,9 +635,9 @@ Implementation:
 
 ## 9. Explained-variance threshold selection
 
-$
+$$
 k_q=\min\left\{k:\sum_{j=1}^{k}EVR_j\ge q\right\}
-$
+$$
 
 Symbols:
 - q: target variance threshold (0.90 or 0.95).
@@ -652,9 +652,9 @@ Implementation:
 
 ## 10. Standardised Kaiser criterion
 
-$
+$$
 k=\sum_{j=1}^{p}\mathbb{I}(\lambda_j>1)
-$
+$$
 
 Symbols:
 - lambda_j: descending eigenvalues of the sample covariance matrix of standardised features.
@@ -673,9 +673,9 @@ Interpretation:
 
 ## 11. Centered covariance analogue of the Kaiser criterion
 
-$
+$$
 k=\sum_{j=1}^{p}\mathbb{I}(\lambda_j>\operatorname{mean}(\lambda))
-$
+$$
 
 Symbols:
 - lambda_j: descending eigenvalues of the centered-data sample covariance matrix.
@@ -696,21 +696,21 @@ Important methodological qualification:
 
 For component index j from 1 to p:
 
-$
+$$
 x_j=\frac{j-1}{p-1}
-$
+$$
 
-$
+$$
 y_j=\frac{\lambda_j-\lambda_{\min}}{\lambda_{\max}-\lambda_{\min}}
-$
+$$
 
-$
+$$
 d_j=\frac{|y_j-(1-x_j)|}{\sqrt{2}}
-$
+$$
 
-$
+$$
 k=\operatorname*{arg\,max}_{j}d_j+1
-$
+$$
 
 Symbols:
 - lambda_j: eigenvalue for component j, ordered descending.
@@ -732,9 +732,9 @@ Limitation:
 
 For permutation b and component j, let lambda_j^(b) be the j-th descending covariance eigenvalue from the independently column-permuted data.
 
-$
+$$
 r_j=Q_{0.95}\left(\lambda_j^{(1)},\ldots,\lambda_j^{(B)}\right)
-$
+$$
 
 Retain consecutive components while:
 
@@ -826,11 +826,11 @@ This register records implementation conventions, not merely generic textbook fo
 
 For sample i and class c:
 
-$
+$$
 
 s_{ic}=\mathbf{w}_c^T\mathbf{z}_i+b_c
 
-$
+$$
 
 where:
 
@@ -843,13 +843,13 @@ There are 10 classes in Fashion-MNIST.
 
 ### 2. Multiclass probabilities: softmax
 
-$
+$$
 
 p_{ic}=
 \frac{\exp(s_{ic})}
 {\sum_{r=1}^{10}\exp(s_{ir})}
 
-$
+$$
 
 where $p_{ic}$ is the predicted probability that sample i belongs to class c.
 
@@ -857,14 +857,14 @@ The probabilities across all 10 classes for one sample sum to 1.
 
 ### 3. Multiclass cross-entropy
 
-$
+$$
 
 L(W,b)=
 -\frac{1}{n}
 \sum_{i=1}^{n}
 \log(p_{i,y_i})
 
-$
+$$
 
 where:
 
@@ -880,23 +880,23 @@ This is the mean categorical cross-entropy used by the installed multinomial los
 
 The installed scikit-learn implementation uses:
 
-$
+$$
 
 \alpha=\frac{1}{Cn}
 
-$
+$$
 
 and the L2 penalty:
 
-$
+$$
 
 P(W)=\frac{\alpha}{2}\|W\|_F^2
 
-$
+$$
 
 Therefore, the objective for this experiment is:
 
-$
+$$
 
 J(W,b)=
 -\frac{1}{n}
@@ -904,11 +904,11 @@ J(W,b)=
 +
 \frac{1}{2Cn}\|W\|_F^2
 
-$
+$$
 
 For this project, $C=1.0$, so:
 
-$
+$$
 
 J(W,b)=
 -\frac{1}{n}
@@ -916,16 +916,16 @@ J(W,b)=
 +
 \frac{1}{2n}\|W\|_F^2
 
-$
+$$
 
 The Frobenius norm is:
 
-$
+$$
 
 \|W\|_F^2=
 \sum_{c=1}^{10}\sum_{j=1}^{k}w_{cj}^2
 
-$
+$$
 
 where k is the number of input features supplied to the classifier.
 
@@ -933,11 +933,11 @@ where k is the number of input features supplied to the classifier.
 
 ### 5. Predicted class
 
-$
+$$
 
 \hat{y}_i=\arg\max_{c\in\{1,\ldots,10\}}p_{ic}
 
-$
+$$
 
 The predicted class is the class with the highest predicted probability.
 
@@ -959,7 +959,7 @@ These formulas describe the installed scikit-learn implementation inspected in v
 
 The primary evaluation metric is classification accuracy.
 
-$
+$$
 
 \mathrm{Accuracy}
 =
@@ -967,7 +967,7 @@ $
 \sum_{i=1}^{N}
 \mathbb{1}(\hat{y}_i=y_i)
 
-$
+$$
 
 Where:
 - $N$: number of validation samples.
@@ -988,13 +988,13 @@ For each dimension-selection rule, its validation accuracy was compared
 with the best validation accuracy from the component grid in the same
 preprocessing arm.
 
-$
+$$
 
 \Delta_{\mathrm{pp}}
 =
 100\left(A_{\mathrm{rule}}-A_{\mathrm{grid,best}}\right)
 
-$
+$$
 
 Where:
 - $A_{\mathrm{rule}}$: validation accuracy of the rule-selected model.
